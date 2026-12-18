@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Saudi Chatbot</title>
+
+<style>
+.chatbot-toggle {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    border: none;
+    border-radius: 50%;
+    background: #285943;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px #0003;
+    z-index: 99999;
+}
+
+.chatbot-box {
+    display: none;
+    position: fixed;
+    bottom: 100px;
+    right: 25px;
+    width: 340px;
+    max-width: calc(100vw - 40px);
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px #0003;
+    overflow: hidden;
+    z-index: 99999;
+    font-family: Arial, sans-serif;
+}
+
+.chatbot-header {
+    background: #285943;
+    color: white;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+}
+
+.chatbot-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.chatbot-messages {
+    height: 280px;
+    overflow-y: auto;
+    padding: 14px;
+    background: #f8faf8;
+}
+
+.chat-message {
+    background: #e6f0e9;
+    color: #244b37;
+    padding: 11px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 90%;
+    overflow-wrap: anywhere;
+}
+
+.user-message {
+    background: #285943;
+    color: white;
+    margin-left: auto;
+}
+
+.chatbot-input {
+    display: flex;
+    gap: 7px;
+    padding: 12px;
+    border-top: 1px solid #eee;
+}
+
+.chatbot-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+}
+
+.chatbot-input button {
+    background: #285943;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 10px 13px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<button type="button" class="chatbot-toggle"
+        onclick="toggleChat()">💬</button>
+
+<div class="chatbot-box" id="chatbotBox">
+
+    <div class="chatbot-header">
+        <span>🌱 Green Saudi Assistant</span>
+        <button type="button" class="chatbot-close"
+                onclick="toggleChat()">×</button>
+    </div>
+
+    <div class="chatbot-messages" id="chatMessages">
+        <div class="chat-message" dir="auto">
+            Hello! 🌱 I'm your sustainability assistant.
+            How can I help you today?
+        </div>
+    </div>
+
+    <div class="chatbot-input">
+        <input type="text" id="chatInput"
+               placeholder="Ask me something..."
+               autocomplete="off">
+        <button type="button" onclick="sendChatMessage()">Send</button>
+    </div>
+
+</div>
+
+<script>
+function toggleChat() {
+    const box = document.getElementById("chatbotBox");
+
+    box.style.display =
+        box.style.display === "block" ? "none" : "block";
+}
+
+function sendChatMessage() {
+    const input = document.getElementById("chatInput");
+    const messages = document.getElementById("chatMessages");
+
+    const originalQuestion = input.value.trim();
+    const question = originalQuestion.toLowerCase();
+
+    if (!originalQuestion) return;
+
+    const userMessage = document.createElement("div");
+    userMessage.className = "chat-message user-message";
+    userMessage.textContent = originalQuestion;
+    userMessage.setAttribute("dir", "auto");
+    messages.appendChild(userMessage);
+
+    const isArabic = /[\u0600-\u06FF]/.test(originalQuestion);
+    let answer = "";
+
+    if (
+        question.includes("recycl") ||
+        question.includes("تدوير") ||
+        question.includes("بلاستيك") ||
+        question.includes("نفايات")
+    ) {
+        answer = isArabic
+            ? "♻️ افصلي الورق والبلاستيك والزجاج والمعادن وضعي كل نوع في الحاوية المخصصة لإعادة التدوير."
+            : "♻️ Separate paper, plastic, glass, and metal, and place each type in its recycling bin.";
+    }
+
+    else if (
+        question.includes("water") ||
+        question.includes("ماء") ||
+        question.includes("مياه")
+    ) {
+        answer = isArabic
+            ? "💧 وفّري الماء بإغلاق الصنبور عند عدم استخدامه وإصلاح التسريبات وتجنب الإسراف."
+            : "💧 Save water by turning off taps, fixing leaks, and avoiding waste.";
+    }
+
+    else if (
+        question.includes("energy") ||
+        question.includes("طاقة") ||
+        question.includes("كهرباء")
+    ) {
+        answer = isArabic
+            ? "☀️ أطفئي الأنوار والأجهزة عند عدم الحاجة إليها، واستخدمي الطاقة الشمسية."
+            : "☀️ Switch off unused devices and explore solar energy.";
+    }
+
+    else if (
+        question.includes("tree") ||
+        question.includes("تشجير") ||
+        question.includes("شجر") ||
+        question.includes("أشجار")
+    ) {
+        answer = isArabic
+            ? "🌳 زراعة الأشجار تحسن جودة الهواء وتوفر الظل وتدعم التنوع الحيوي."
+            : "🌳 Planting trees improves air quality, provides shade, and supports biodiversity.";
+    }
+
+    else if (
+        question.includes("wildlife") ||
+        question.includes("حياة فطرية") ||
+        question.includes("الحيوانات")
+    ) {
+        answer = isArabic
+            ? "🦋 نحافظ على الحياة الفطرية بحماية موائل الحيوانات وعدم إيذائها أو إزعاجها."
+            : "🦋 Protect wildlife by preserving animal habitats and avoiding harm.";
+    }
+
+    else {
+        answer = isArabic
+            ? "🌱 أقدر أساعدك في إعادة التدوير وتوفير المياه والطاقة المتجددة والتشجير وحماية الحياة الفطرية."
+            : "🌱 I can help with recycling, saving water, renewable energy, planting trees, and wildlife protection.";
+    }
+
+    const botMessage = document.createElement("div");
+    botMessage.className = "chat-message";
+    botMessage.textContent = answer;
+    botMessage.setAttribute("dir", "auto");
+    messages.appendChild(botMessage);
+
+    input.value = "";
+    messages.scrollTop = messages.scrollHeight;
+    input.focus();
+}
+
+document.getElementById("chatInput").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        sendChatMessage();
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Saudi Green Life</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div id="header">
+        <div class="logos-area">
+            <img src="images/imamu.jpg" alt="Imam University"
+                 class="logo-imamu">
+            <img src="images/GreenSaudiProject.png"
+                 alt="Saudi Green Initiative"
+                 class="logo-saudi">
+        </div>
+
+        <div id="nav">
+            <ul>
+                <li><a href="index.php">Home</a></li>
+                <li><a href="sustainable.php">Initiatives</a></li>
+                <li><a href="about.php">About Us</a></li>
+                <li><a href="signup.html">Sign Up</a></li>
+                <li><a href="signin.html">Sign In</a></li>
+            </ul>
+        </div>
+    </div>
+
+    
+    <div id="main-content">
+        <div class="box">
+
+            <h1>Sign Up</h1>
+            <p>Create your Saudi Green Life account</p>
+
+            <form id="signupForm"
+                  action="register.php"
+                  method="POST"
+                  novalidate>
+
+                <label for="fullName">Full Name:</label>
+                <input type="text"
+                       name="fullname"
+                       id="fullName">
+                <div class="error" id="nameMsg"></div>
+
+                <br>
+
+                <label for="username">Username:</label>
+                <input type="text"
+                       name="username"
+                       id="username">
+                <div class="error" id="usernameMsg"></div>
+
+                <br>
+
+                <label for="dob">Date of Birth:</label>
+                <input type="date"
+                       name="dob"
+                       id="dob">
+                <div class="error" id="dobMsg"></div>
+
+                <br>
+
+                <label>Gender:</label>
+
+                <input type="radio"
+                       name="gender"
+                       value="female"
+                       id="female">
+                <label for="female">Female</label>
+
+                <input type="radio"
+                       name="gender"
+                       value="male"
+                       id="male">
+                <label for="male">Male</label>
+
+                <div class="error" id="genderMsg"></div>
+
+                <br>
+
+                <label for="level">Academic Level:</label>
+
+                <select name="academic_level" id="level">
+                    <option value="">Select your level</option>
+                    <option value="1">Level 1</option>
+                    <option value="2">Level 2</option>
+                    <option value="3">Level 3</option>
+                    <option value="4">Level 4</option>
+                    <option value="5">Level 5</option>
+                    <option value="6">Level 6</option>
+                    <option value="7">Level 7</option>
+                    <option value="8">Level 8</option>
+                </select>
+                <div class="error" id="levelMsg"></div>
+
+                <br>
+
+                <label for="college">College:</label>
+
+                <select name="college" id="college">
+                    <option value="">Select your college</option>
+                    <option value="ccis">Computer and Information Sciences</option>
+                    <option value="business">Business Administration</option>
+                    <option value="engineering">Engineering</option>
+                    <option value="science">Science</option>
+                    <option value="other">Other</option>
+                </select>
+                <div class="error" id="collegeMsg"></div>
+
+                <br>
+
+                <label for="city">Home City:</label>
+                <input type="text"
+                       name="homecity"
+                       id="city">
+                <div class="error" id="cityMsg"></div>
+
+                <br>
+
+                <label>Environmental Interests:</label>
+                <br><br>
+
+                <input type="checkbox"
+                       name="interests[]"
+                       value="recycling"
+                       id="i1">
+                <label for="i1">Recycling</label>
+                <br>
+
+                <input type="checkbox"
+                       name="interests[]"
+                       value="renewable"
+                       id="i2">
+                <label for="i2">Renewable Energy</label>
+                <br>
+
+                <input type="checkbox"
+                       name="interests[]"
+                       value="wildlife"
+                       id="i3">
+                <label for="i3">Wildlife Protection</label>
+                <br>
+
+                <input type="checkbox"
+                       name="interests[]"
+                       value="water"
+                       id="i4">
+                <label for="i4">Water Conservation</label>
+
+                <div class="error" id="interestMsg"></div>
+
+                <br>
+
+                <label for="password">Password:</label>
+                <input type="password"
+                       name="password"
+                       id="password">
+                <div class="error" id="passMsg"></div>
+
+                <br>
+
+                <label for="confirmPassword">Re-enter Password:</label>
+                <input type="password"
+                       name="confirmPassword"
+                       id="confirmPassword">
+                <div class="error" id="confirmMsg"></div>
+
+                <br>
+
+                <label for="captchaInput">CAPTCHA:</label>
+                <span id="captchaBox"></span>
+
+                <button type="button" id="refreshBtn">
+                    Refresh
+                </button>
+
+                <br>
+
+                <input type="text"
+                       id="captchaInput"
+                       placeholder="Enter the CAPTCHA">
+
+                <div class="error" id="captchaMsg"></div>
+
+                <br>
+
+                <input type="submit"
+                       value="Sign Up"
+                       id="signupBtn">
+
+                <input type="reset" value="Clear">
+
+                <div id="formMessage"></div>
+
+                <p class="account-link">
+                    Already have an account?
+                    <a href="signin.html">Sign In</a>
+                </p>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div id="footer">
+        <div class="footer-content">
+
+            <div class="social-links">
+                <p>Follow Us:</p>
+
+                <a href="https://x.com/sgisaudi?s=11"
+                   target="_blank">
+                    X (Twitter)
+                </a>
+
+                <a href="https://www.instagram.com/sgisaudi/"
+                   target="_blank">
+                    Instagram
+                </a>
+            </div>
+
+            <div class="footer-email">
+                <p>Email:</p>
+
+                <a href="mailto:Info@greeninitiatives.gov.sa">
+                    Info@greeninitiatives.gov.sa
+                </a>
+            </div>
+        </div>
+
+        <p>
+            &copy; 2026 Saudi Green Life -
+            Imam Mohammad Ibn Saud Islamic University
+        </p>
+    </div>
+
+    
+<script>
+    var captchaValue = "";
+
+    function showMessage(id, message) {
+        document.getElementById(id).textContent = message;
+    }
+
+    function generateCaptcha() {
+        var letters = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        var code = "";
+
+        for (var i = 0; i < 6; i++) {
+            var number = Math.floor(Math.random() * letters.length);
+            code = code + letters[number];
+        }
+
+        captchaValue = code;
+        document.getElementById("captchaBox").textContent = code;
+        document.getElementById("captchaInput").value = "";
+    }
+
+    function checkPassword() {
+        var password = document.getElementById("password").value;
+        var hasNumber = false;
+        var hasCapital = false;
+
+        for (var i = 0; i < password.length; i++) {
+            if (password[i] >= "0" && password[i] <= "9") {
+                hasNumber = true;
+            }
+
+            if (password[i] >= "A" && password[i] <= "Z") {
+                hasCapital = true;
+            }
+        }
+
+        if (password.length < 8) {
+            showMessage("passMsg", "Password must be at least 8 characters.");
+            return false;
+        } else if (!hasNumber || !hasCapital) {
+            showMessage("passMsg", "Use an uppercase letter and a number.");
+            return false;
+        } else {
+            showMessage("passMsg", "");
+            return true;
+        }
+    }
+
+    function checkConfirmation() {
+        var password = document.getElementById("password").value;
+        var confirm = document.getElementById("confirmPassword").value;
+
+        if (password !== confirm || confirm === "") {
+            showMessage("confirmMsg", "Passwords do not match.");
+            return false;
+        } else {
+            showMessage("confirmMsg", "");
+            return true;
+        }
+    }
+
+    function checkRequiredFields() {
+        var fields = ["fullName", "username", "dob", "level", "college", "city"];
+        var messages = ["nameMsg", "usernameMsg", "dobMsg", "levelMsg", "collegeMsg", "cityMsg"];
+        var valid = true;
+
+        for (var i = 0; i < fields.length; i++) {
+            var value = document.getElementById(fields[i]).value.trim();
+
+            if (value === "") {
+                showMessage(messages[i], "This field is required.");
+                valid = false;
+            } else {
+                showMessage(messages[i], "");
+            }
+        }
+
+        var genders = document.getElementsByName("gender");
+        var genderSelected = false;
+
+        for (var j = 0; j < genders.length; j++) {
+            if (genders[j].checked) {
+                genderSelected = true;
+            }
+        }
+
+        if (!genderSelected) {
+            showMessage("genderMsg", "Please select your gender.");
+            valid = false;
+        } else {
+            showMessage("genderMsg", "");
+        }
+
+        var interests = document.getElementsByName("interests[]");
+        var interestSelected = false;
+
+        for (var k = 0; k < interests.length; k++) {
+            if (interests[k].checked) {
+                interestSelected = true;
+            }
+        }
+
+        if (!interestSelected) {
+            showMessage("interestMsg", "Select at least one interest.");
+            valid = false;
+        } else {
+            showMessage("interestMsg", "");
+        }
+
+        return valid;
+    }
+
+    function submitSignup(event) {
+        var fieldsOk = checkRequiredFields();
+        var passwordOk = checkPassword();
+        var confirmOk = checkConfirmation();
+        var answer = document.getElementById("captchaInput").value;
+        var captchaOk = answer === captchaValue;
+
+        if (!captchaOk) {
+            showMessage("captchaMsg", "CAPTCHA is incorrect.");
+        } else {
+            showMessage("captchaMsg", "");
+        }
+
+        if (fieldsOk && passwordOk && confirmOk && captchaOk) {
+            showMessage("formMessage", "Submitting your information...");
+        } else {
+            event.preventDefault();
+            showMessage("formMessage", "Please correct the errors above.");
+        }
+    }
+
+    function start() {
+        generateCaptcha();
+
+        document.getElementById("refreshBtn")
+            .addEventListener("click", generateCaptcha, false);
+
+        document.getElementById("password")
+            .addEventListener("input", checkPassword, false);
+
+        document.getElementById("confirmPassword")
+            .addEventListener("input", checkConfirmation, false);
+
+        document.getElementById("signupForm")
+            .addEventListener("submit", submitSignup, false);
+    }
+
+    window.addEventListener("load", start, false);
+</script>
+
+
+</body>
+</html>

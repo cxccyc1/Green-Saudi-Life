@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - Saudi Green Life</title>
+    <link rel="stylesheet" href="css/style.css">
+
+<style>
+    body {
+        background-image: none;
+        background-color: white;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    #main-content {
+        flex: 1;
+        background-image: url('images/background.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    #footer {
+        margin-top: 0;
+    }
+</style>
+
+
+<script>
+    function checkLogin(event) {
+        var username = document.getElementById("username").value.trim();
+        var password = document.getElementById("password").value;
+
+        if (username === "" || password === "") {
+            alert("Please enter both Username and Password.");
+            event.preventDefault();
+        }
+    }
+
+    function start() {
+        document.getElementById("signinForm")
+            .addEventListener("submit", checkLogin, false);
+    }
+
+    window.addEventListener("load", start, false);
+</script>
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div id="header">
+        <div class="logos-area">
+            <img src="images/imamu.jpg" alt="Imam University">
+            <img src="images/GreenSaudiProject.png"
+                 alt="Saudi Green Initiative">
+        </div>
+
+        <div id="nav">
+            <ul>
+                <li><a href="index.php">Home</a></li>
+                <li><a href="sustainable.php">Initiatives</a></li>
+                <li><a href="about.php">About Us</a></li>
+                <li><a href="signup.html">Sign Up</a></li>
+                <li><a href="signin.html">Sign In</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content">
+        <div class="box">
+
+            <h1>Sign In</h1>
+            <p>Welcome back to Saudi Green Life</p>
+
+            <form id="signinForm"
+                  action="login.php"
+                  method="POST"
+                  novalidate>
+
+                <label for="username">Username:</label>
+                <input type="text"
+                       id="username"
+                       name="username">
+
+                <br><br>
+
+                <label for="password">Password:</label>
+                <input type="password"
+                       id="password"
+                       name="password">
+
+                <br><br>
+
+                <input type="submit"
+                       id="loginBtn"
+                       value="Login">
+
+                <input type="reset" value="Clear">
+
+                <p class="account-link">
+                    Don't have an account?
+                    <a href="signup.html">Sign Up</a>
+                </p>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div id="footer">
+        <div class="footer-content">
+
+            <div class="social-links">
+                <p>Follow Us:</p>
+
+                <a href="https://x.com/sgisaudi?s=11"
+                   target="_blank">
+                    X (Twitter)
+                </a>
+
+                <a href="https://www.instagram.com/sgisaudi/"
+                   target="_blank">
+                    Instagram
+                </a>
+            </div>
+
+            <div class="footer-email">
+                <p>Email:</p>
+
+                <a href="mailto:Info@greeninitiatives.gov.sa">
+                    Info@greeninitiatives.gov.sa
+                </a>
+            </div>
+
+        </div>
+
+        <p>
+            &copy; 2026 Saudi Green Life -
+            Imam Mohammad Ibn Saud Islamic University
+        </p>
+    </div>
+
+</body>
+</html>
